@@ -137,6 +137,8 @@ main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 .hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(30px,4vw,54px);line-height:1.05;text-transform:uppercase;margin-top:8px}
 .hero p{margin-top:14px;color:#C9D4EC;max-width:540px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero-founder-box{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+.founder-tel{color:var(--gold-2);font-weight:800;font-size:18px;letter-spacing:.5px;text-decoration:none;border:1.5px solid var(--gold);border-radius:999px;padding:6px 16px;background:rgba(255,255,255,.06);transition:.2s}.founder-tel:hover{background:var(--gold);color:#0B1B3A}
 .hero-founder{flex:none;text-align:center;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px}
 .hero-founder img{width:200px;height:230px;object-fit:cover;object-position:50% 10%;border-radius:110px 110px 22px 22px;border:3px solid var(--gold);box-shadow:0 0 0 8px rgba(201,162,75,.18),0 18px 40px rgba(0,0,0,.4);background:#fff;transition:.25s}
 .hero-founder:hover img{transform:translateY(-4px)}
@@ -295,7 +297,7 @@ textarea.txt{min-height:120px;resize:vertical}
 }
 @media (max-width:760px){
   .hero-grid{flex-direction:column-reverse;align-items:flex-start}
-  .hero-founder{align-self:center}.hero-founder img{width:150px;height:172px}
+  .hero-founder-box{align-self:center}.hero-founder{align-self:center}.hero-founder img{width:150px;height:172px}
   .ucard,.ucard.mini{grid-template-columns:1fr}.ucard .poster{max-height:300px}
   .rec{flex-wrap:wrap}.rec .acts{width:100%}
   .pcard{flex-wrap:wrap}.topbar h2{font-size:21px}
@@ -870,7 +872,7 @@ VIEWS.home=el=>{
       <p>Recordings, presentations and learning tools from our sessions – all in one place.</p>
       <div class="cta"><a class="btn btn-wa" href="${waLink("Hello, I have a question about CS Knowledge Academy.")}" target="_blank" rel="noopener noreferrer">${WA_SVG} WhatsApp us</a>${yt?`<a class="btn btn-ghost on-dark" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">${icon("yt")} YouTube channel</a>`:""}<a class="btn btn-ghost on-dark" href="#/upcoming">${icon("upcoming")} Upcoming sessions</a></div>
     </div>
-    <a class="hero-founder" href="#/founder" aria-label="Meet our founder"><img src="${FOUNDER_IMG}" alt="${FOUNDER_NAME}, founder of CS Knowledge Academy"><b>${FOUNDER_NAME}</b><span>Founder</span></a>
+    <div class="hero-founder-box"><a class="hero-founder" href="#/founder" aria-label="Meet our founder"><img src="${FOUNDER_IMG}" alt="${FOUNDER_NAME}, founder of CS Knowledge Academy"><b>${FOUNDER_NAME}</b><span>Founder</span></a><a class="founder-tel" href="tel:+919500076095">📞 9500076095</a></div>
   </div></section>
   ${GREETING()}
   ${ups.length?`<div class="section-h"><h3>Announcements</h3><a class="link" href="#/upcoming">All upcoming sessions →</a></div><div class="announce" style="margin-bottom:26px">${ups.map(u=>upcomingCard(u,true)).join("")}</div>`:""}
