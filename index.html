@@ -664,7 +664,14 @@ const ROUTES={
   feedback:{t:"Feedback",s:"Share your thoughts – read what others are saying",icon:"feedback"},
   admin:{t:"Admin",s:"Add and update the content of this website",icon:"award"}
 };
-const GATE_HASH="913faa9209172aebe9f47b2999c30064129627b1c5e1ff555559dd7cfc04270b", LOCKED=["videos","audios","presentations","quiz","apps"];
+const GATE_HASH="45068bf490203fc549b75d4001ea309d6f3569dd7bb9f52316bda387e0b0de03", LOCKED=["videos","audios","presentations","quiz","apps"];
+/* ---- extra password for everything dated in November (second lock on top of the academy password) ---- */
+const NOV_HASH="913faa9209172aebe9f47b2999c30064129627b1c5e1ff555559dd7cfc04270b";
+const isNov=x=>/^\d{4}-11/.test((x&&x.date)||"");
+const novOpen=()=>ADMIN||sess.get("csk_nov")==="1";
+const novLocked=x=>isNov(x)&&!novOpen();
+const novBtn=()=>`<button class="btn btn-gold btn-sm" data-nov="1">${icon("lock","style='width:16px;height:16px'")} Unlock November</button>`;
+function askNov(){showForm({title:"November content is locked",kind:"Members only",submit:"Unlock",intro:"Enter the November password to open the November recordings, audios and presentations.",fields:[{k:"pw",label:"November password",type:"password",req:1}],onSubmit:async v=>{if(sha256(v.pw)!==NOV_HASH)return "Incorrect password.";sess.set("csk_nov","1");toast("November unlocked");rerender()}})}
 const NAV=["home","founder","upcoming","ongoing","videos","audios","presentations","quiz","apps","feedback"];
 let current="home";
 $("#nav").innerHTML=NAV.map(r=>`<a href="#/${r}" data-route="${r}">${icon(ROUTES[r].icon)}<span>${ROUTES[r].t}</span>${LOCKED.includes(r)?`<span class="navlock" title="Password required">${icon("lock")}</span>`:""}</a>`).join("");
@@ -748,6 +755,7 @@ function viewPoster(u){const x=DATA.upcoming.find(q=>q.id===u)||DATA.ongoing.fin
 function viewPpt(id){const p=DATA.presentations.find(x=>x.id===id);if(!p)return;const L=pptLinks(p);
   openModal({kind:"Presentation · "+fmtDate(p.date),title:p.title,body:iframe(L.view,p.title),openUrl:safeUrl(L.open),dlUrl:safeUrl(L.dl),dlLabel:"Download PDF",note:"Use Download PDF to save this presentation as a PDF."})}
 document.addEventListener("click",e=>{
+  if(e.target.closest("[data-nov]")){askNov();return}
   const p=e.target.closest("[data-play]");if(p){const r=findRec(p.dataset.play);if(r)playRec(r);return}
   const po=e.target.closest("[data-poster]");if(po){viewPoster(po.dataset.poster);return}
   const pv=e.target.closest("[data-ppt]");if(pv){viewPpt(pv.dataset.ppt);return}
@@ -926,7 +934,7 @@ function recRow(r,kinds){
   const p=parts(r.date);
   return `<div class="rec"><div class="dbadge"><b>${p?String(p.d).padStart(2,"0"):"–"}</b><span>${p?MON[p.m-1]:""}</span></div>
     <div class="mid"><b>${esc(r.title)}</b><small>${fmtDate(r.date)}${r.group?" · "+esc(r.group):""} · <span class="lchip ${langOf(r)}">${langOf(r)==="english"?"English":"தமிழ் Tamil"}</span></small></div>
-    <div class="acts">${kinds.map(k=>!r[k]?"":k==="video"?`<a class="btn btn-primary btn-sm" href="${esc(safeUrl(r.video))}" target="_blank" rel="noopener noreferrer">${icon("play","style='width:16px;height:16px'")} Watch on YouTube</a>`:`<button class="btn btn-ghost btn-sm" data-play="${esc(r.id)}" data-kind="audio">${icon("audio","style='width:16px;height:16px'")} Listen</button>`).join("")}</div>${kinds.includes("video")&&r.video?cheerBtns(r.id):""}</div>`;
+    <div class="acts">${novLocked(r)?(kinds.some(k=>r[k])?novBtn():""):kinds.map(k=>!r[k]?"":k==="video"?`<a class="btn btn-primary btn-sm" href="${esc(safeUrl(r.video))}" target="_blank" rel="noopener noreferrer">${icon("play","style='width:16px;height:16px'")} Watch on YouTube</a>`:`<button class="btn btn-ghost btn-sm" data-play="${esc(r.id)}" data-kind="audio">${icon("audio","style='width:16px;height:16px'")} Listen</button>`).join("")}</div>${kinds.includes("video")&&r.video?cheerBtns(r.id):""}</div>`;
 }
 /* ---- newest first: the latest date is always on top; on the same date the item added last comes first ---- */
 function newestFirst(rows){return rows.map((r,i)=>[r,i]).sort((a,b)=>(b[0].date||"").localeCompare(a[0].date||"")||b[1]-a[1]).map(x=>x[0])}
@@ -995,7 +1003,7 @@ VIEWS.presentations=el=>{
     const rows=DATA.presentations.filter(p=>!q||norm(`${p.title} ${p.desc||""} ${fmtDate(p.date)}`).includes(q)).map(p=>p);
     const ordered=dir==="new"?newestFirst(rows):newestFirst(rows).reverse();
     $("#out",el).innerHTML=ordered.length?ordered.map(p=>{const L=pptLinks(p);return `<div class="pcard"><div class="ic">${icon("slides")}</div><div class="mid"><b>${esc(p.title)}</b><small>Released ${fmtDate(p.date)}${p.desc?" · "+esc(p.desc):""}</small></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" data-ppt="${esc(p.id)}">View</button>${safeUrl(L.dl)?`<a class="btn btn-primary btn-sm" href="${esc(L.dl)}" target="_blank" rel="noopener noreferrer">${icon("download","style='width:16px;height:16px'")} Download PDF</a>`:""}</div></div>`}).join("")
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${novLocked(p)?novBtn():`<button class="btn btn-ghost btn-sm" data-ppt="${esc(p.id)}">View</button>`}${novLocked(p)?"":safeUrl(L.dl)?`<a class="btn btn-primary btn-sm" href="${esc(L.dl)}" target="_blank" rel="noopener noreferrer">${icon("download","style='width:16px;height:16px'")} Download PDF</a>`:""}</div></div>`}).join("")
       :`<div class="empty"><h3 class="serif">${q?"Nothing found":"No presentations yet"}</h3><p>${q?"Try a different word.":"Presentations will be posted here."}</p></div>`;
   };
   $("#q",el).oninput=draw;$("#sort",el).onchange=draw;draw();
