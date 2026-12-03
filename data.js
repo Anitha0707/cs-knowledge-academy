@@ -1,6 +1,6 @@
 /* CS KNOWLEDGE ACADEMY – site content. Edit through the Admin page, then replace this file. */
 window.CSK_DATA = {
- "updated": 1796042870601,
+ "updated": 1796309756623,
  "settings": {
   "whatsapp": "919500076095",
   "email": "csridharanlic@gmail.com",
@@ -55,6 +55,69 @@ window.CSK_DATA = {
      "group": "",
      "video": "",
      "audio": "https://drive.google.com/file/d/1B4omSgvNi2CQIQbBlm_4WWHjSiUCTLiR/view?usp=sharing"
+    },
+    {
+     "id": "rh1ryzl",
+     "date": "2026-11-30",
+     "title": "Employer Employee",
+     "lang": "english",
+     "group": "",
+     "video": "https://www.youtube.com/watch?v=tDgqicNEuWs",
+     "audio": ""
+    },
+    {
+     "id": "rlo6x96",
+     "date": "2026-12-01",
+     "title": "Level 2 Classes – December 2026 (English)",
+     "lang": "english",
+     "group": "",
+     "video": "https://www.youtube.com/watch?v=KrKWZi0uELU",
+     "audio": ""
+    },
+    {
+     "id": "rn4ybux",
+     "date": "2026-12-02",
+     "title": "Partnership Insurance",
+     "lang": "english",
+     "group": "",
+     "video": "https://www.youtube.com/watch?v=K200AbSmnwE",
+     "audio": ""
+    },
+    {
+     "id": "r7ici7x",
+     "date": "2026-12-02",
+     "title": "Employer Employee Part 2",
+     "lang": "english",
+     "group": "",
+     "video": "https://www.youtube.com/watch?v=impDsPxxaHU",
+     "audio": ""
+    },
+    {
+     "id": "r4ew6bo",
+     "date": "2026-12-02",
+     "title": "Partnership Insurance",
+     "lang": "english",
+     "group": "",
+     "video": "",
+     "audio": "https://drive.google.com/file/d/1Sl5PQLlFB4ZuiQVFwKl3T8xfwkA4R84l/view?usp=sharing"
+    },
+    {
+     "id": "rna2gbq",
+     "date": "2026-12-01",
+     "title": "MK Audio Personal Financial Planning",
+     "lang": "english",
+     "group": "",
+     "video": "",
+     "audio": "https://drive.google.com/file/d/10UONQbGkyU0phZjJFFqbznGt-MIXJfEH/view?usp=sharing"
+    },
+    {
+     "id": "rcn2p70",
+     "date": "2026-12-02",
+     "title": "Audio Employer Employee Part 2",
+     "lang": "english",
+     "group": "",
+     "video": "",
+     "audio": "https://drive.google.com/file/d/1nVSEOcmjfDyZ3WgWjC2w4nPSqdtKnPi9/view?usp=sharing"
     }
    ]
   },
@@ -968,6 +1031,30 @@ window.CSK_DATA = {
    "date": "2026-11-25",
    "link": "https://drive.google.com/file/d/1Wta0Etg3fE6d-6TIAKa2lNspcQ3WCNHM/view?usp=sharing",
    "download": "https://drive.google.com/file/d/1Wta0Etg3fE6d-6TIAKa2lNspcQ3WCNHM/view?usp=sharing"
+  },
+  {
+   "id": "p74tdim",
+   "title": "Partnership Insurance",
+   "desc": "",
+   "date": "2026-12-01",
+   "link": "https://drive.google.com/file/d/17g77HAtcfXQ6DoSgEQLw-OjNicOVg9hp/view?usp=sharing",
+   "download": "https://drive.google.com/file/d/17g77HAtcfXQ6DoSgEQLw-OjNicOVg9hp/view?usp=sharing"
+  },
+  {
+   "id": "ptoxfb3",
+   "title": "Keyman Insurance",
+   "desc": "",
+   "date": "2026-12-02",
+   "link": "https://drive.google.com/file/d/19kD0H_lx8L0cLsgSQTaCmPMAm2fO-Cdu/view?usp=sharing",
+   "download": "https://drive.google.com/file/d/19kD0H_lx8L0cLsgSQTaCmPMAm2fO-Cdu/view?usp=sharing"
+  },
+  {
+   "id": "p8477lx",
+   "title": "FP Presentation - Customers",
+   "desc": "",
+   "date": "2026-12-01",
+   "link": "https://drive.google.com/file/d/1M2Anb5HZUPQPGGAJaIF1SH4r98orcICq/view?usp=sharing",
+   "download": "https://drive.google.com/file/d/1M2Anb5HZUPQPGGAJaIF1SH4r98orcICq/view?usp=sharing"
   }
  ],
  "apps": [
